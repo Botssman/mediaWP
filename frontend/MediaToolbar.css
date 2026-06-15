@@ -1,0 +1,375 @@
+:root{
+  --green:#059669;
+  --green-dark:#047857;
+  --green-light:#10b981;
+  --green-soft:#ecfdf5;
+  --bg:#f1f5f9;
+  --white:#fff;
+  --dark:#0f172a;
+  --text:#334155;
+  --text-sec:#64748b;
+  --text-muted:#94a3b8;
+  --text-light:#cbd5e1;
+  --border:#e2e8f0;
+  --border-faint:#f1f5f9;
+  --red:#ef4444;
+  --red-soft:#fef2f2;
+  --radius:1rem;
+  --radius-sm:.6rem;
+  --shadow:0 .4rem 1rem -.3rem rgba(0,0,0,.06);
+}
+
+/* ── Toolbar контейнер ── */
+.media-tbar{
+  background:var(--white);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  padding:1rem 1.2rem;
+  margin-bottom:1rem;
+}
+.media-toolbar__row{
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  flex-wrap:wrap;
+}
+.media-toolbar__row+.media-toolbar__row{
+  margin-top:.8rem;
+  padding-top:.8rem;
+  border-top:1px solid var(--border-faint);
+}
+
+/* ── Breadcrumb ── */
+.media-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+/* общий стиль текста/ссылок */
+.media-breadcrumb a,
+.media-breadcrumb span,
+.media-breadcrumb button {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* hover по кликабельным частям */
+.media-breadcrumb a:hover,
+.media-breadcrumb button:hover {
+  color: var(--green);
+}
+
+/* корень ("Медиабиблиотека") */
+.media-breadcrumb__root {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+.media-breadcrumb__root[disabled] {
+  cursor: default;
+}
+
+/* текущий элемент (последний сегмент) */
+.media-breadcrumb__current {
+  color: var(--dark);
+  font-weight: 600;
+  cursor: default;
+}
+
+/* отдельный сегмент: "/ Папка" в одну строку */
+.media-breadcrumb__segment {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+/* сепаратор "/" */
+.media-breadcrumb__sep {
+  color: var(--text-light);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* название папки в крошках */
+.media-breadcrumb__folder {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* если нужен отдельный home-стиль (иконка + текст) */
+.media-breadcrumb__home {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+/* ── Поиск по файлам ── */
+.media-search{
+  position:relative;
+  width:26rem;
+  max-width:100%;
+}
+.media-search input{
+  width:100%;
+  padding:.55rem .9rem .55rem 2.4rem;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  font-size:1.2rem;
+  font-family:inherit;
+  background:var(--bg);
+  color:var(--dark);
+  outline:none;
+  transition:all .2s;
+}
+.media-search input:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 .15rem rgba(5,150,105,.1);
+}
+.media-search input::placeholder{
+  color:var(--text-light);
+}
+.media-search svg{
+  position:absolute;
+  left:.7rem;
+  top:50%;
+  transform:translateY(-50%);
+  width:1.4rem;
+  height:1.4rem;
+  color:var(--text-muted);
+}
+
+/* ── Кнопки тулбара ── */
+.btn{
+  font-size:1.2rem;
+  font-family:inherit;
+  font-weight:500;
+  border-radius:var(--radius-sm);
+  border:none;
+  cursor:pointer;
+  padding:.5rem 1rem;
+  transition:all .15s;
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  white-space:nowrap;
+  outline:none;
+}
+.btn svg{
+  width:1.3rem;
+  height:1.3rem;
+}
+.btn-primary{
+  background:var(--green);
+  color:#fff;
+  font-weight:600;
+}
+.btn-primary:hover{
+  background:var(--green-dark);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--text-sec);
+  border:1px solid var(--border);
+}
+.btn-ghost:hover{
+  background:var(--bg);
+  border-color:var(--text-light);
+}
+.btn-danger{
+  background:var(--red-soft);
+  color:var(--red);
+  border:1px solid #fecaca;
+}
+.btn-danger:hover{
+  background:var(--red);
+  color:#fff;
+}
+
+/* Иконочные кнопки (вид: сетка/список) */
+.btn-icon{
+  width:3.4rem;
+  height:3.4rem;
+  padding:0;
+  justify-content:center;
+  border:1px solid var(--border);
+  background:var(--white);
+  color:var(--text-sec);
+  border-radius:var(--radius-sm);
+}
+.btn-icon:hover{
+  background:var(--bg);
+  color:var(--dark);
+}
+.btn-icon--active{
+  background:var(--green-soft);
+  color:var(--green);
+  border-color:#a7f3d0;
+}
+
+/* ── Фильтры ── */
+.media-filters{
+  display:flex;
+  align-items:center;
+  gap:.3rem;
+  flex:1;
+  min-width:0;
+  flex-wrap:wrap;
+}
+.media-filter{
+  padding:.4rem .85rem;
+  border-radius:2rem;
+  font-size:1.15rem;
+  font-weight:500;
+  color:var(--text-sec);
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  transition:all .15s;
+  white-space:nowrap;
+}
+.media-filter:hover{
+  background:var(--bg);
+  color:var(--dark);
+}
+.media-filter--active{
+  background:var(--green);
+  color:#fff;
+  font-weight:600;
+}
+
+/* ── Сортировка ── */
+.media-sort{
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+}
+.media-sort select{
+  padding:.45rem .6rem .45rem .7rem;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  font-size:1.15rem;
+  font-family:inherit;
+  background:var(--white);
+  color:var(--text);
+  outline:none;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right .6rem center;
+  padding-right:2rem;
+  cursor:pointer;
+}
+.media-sort select:focus{
+  border-color:var(--green);
+}
+
+/* ── Инфо и хранилище ── */
+.media-info{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  margin-left:auto;
+  font-size:1.15rem;
+  color:var(--text-muted);
+  white-space:nowrap;
+}
+.media-storage{
+  display:flex;
+  flex-direction:column;
+  gap:.2rem;
+}
+.media-storage__bar{
+  width:10rem;
+  height:.45rem;
+  border-radius:.3rem;
+  background:var(--border);
+  overflow:hidden;
+}
+.media-storage__fill{
+  height:100%;
+  background:var(--green);
+  border-radius:.3rem;
+  transition:width .3s;
+}
+
+/* ── Bulk bar ── */
+.media-bulk{
+  background:var(--green-soft);
+  border:1px solid #a7f3d0;
+  border-radius:var(--radius);
+  padding:.7rem 1.2rem;
+  margin-bottom:1rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  animation:slideDown .2s ease;
+}
+@keyframes slideDown{
+  from{opacity:0;transform:translateY(-.5rem);}
+  to{opacity:1;transform:translateY(0);}
+}
+.media-bulk__count{
+  font-size:1.2rem;
+  font-weight:600;
+  color:var(--green-dark);
+  flex:1;
+}
+.media-bulk__actions{
+  display:flex;
+  gap:.4rem;
+}
+
+/* Tabs фильтров */
+.media-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem;
+  border-radius: var(--radius-sm);
+}
+
+.filter-tab {
+  border: none;
+  outline: none;
+  padding: .35rem .9rem;
+  font-size: 1.2rem;
+  font-family: inherit;
+  border-radius: .6rem;
+  background: transparent;
+  color: var(--text-sec);
+  cursor: pointer;
+  transition: all .12s;
+  white-space: nowrap;
+}
+
+.filter-tab:hover {
+  background: var(--border-faint);
+  color: var(--dark);
+}
+
+.filter-tab--active {
+  background: var(--green-dark);
+  color: var(--white);
+  box-shadow: 0 .15rem .4rem rgba(15,23,42,.08);
+  font-weight: 600;
+}
+
+/* ── Адаптив для тулбара ── */
+@media(max-width:768px){
+  .media-toolbar__row{gap:.5rem;}
+  .media-search{width:100%;order:10;}
+  .media-sort{order:11;}
+  .media-info{display:none;}
+}

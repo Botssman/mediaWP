@@ -1,0 +1,154 @@
+.media-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.media-perpage {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.2rem;
+  color: var(--text-sec);
+  flex-shrink: 0;
+}
+
+.media-perpage__label {
+  white-space: nowrap;
+}
+
+.media-perpage select {
+  padding: .45rem .6rem .45rem .7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 1.2rem;
+  font-family: inherit;
+  background: var(--white);
+  color: var(--text);
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .6rem center;
+  padding-right: 2rem;
+  cursor: pointer;
+  min-width: 6rem;
+}
+
+.media-perpage select:focus {
+  border-color: var(--green);
+}
+
+.media-perpage__total {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.media-perpage__total strong {
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.media-pagination {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  flex-shrink: 0;
+}
+
+.media-pagination__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text-sec);
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+  padding: 0;
+}
+
+.media-pagination__btn:hover:not(:disabled):not(.media-pagination__btn--active) {
+  background: var(--bg);
+  border-color: var(--text-light);
+  color: var(--dark);
+}
+
+.media-pagination__btn:disabled {
+  opacity: .3;
+  cursor: default;
+  pointer-events: none;
+}
+
+.media-pagination__btn--arrow svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+}
+
+.media-pagination__btn--active {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+  font-weight: 700;
+}
+
+.media-pagination__btn--active:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: #fff;
+}
+
+.media-pagination__dots {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  letter-spacing: .15rem;
+  user-select: none;
+}
+
+/* Адаптив для футера и пагинации */
+@media (max-width: 768px) {
+  .media-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .8rem;
+  }
+
+  .media-perpage {
+    justify-content: center;
+  }
+
+  .media-pagination {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .media-pagination__btn {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.15rem;
+  }
+
+  .media-pagination__dots {
+    width: 3rem;
+    font-size: 1.1rem;
+  }
+}

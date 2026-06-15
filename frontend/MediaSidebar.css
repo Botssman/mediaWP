@@ -1,0 +1,425 @@
+/* ── Сайдбар: базовый контейнер ── */
+.media-sidebar{
+  width:var(--sidebar-w);
+  flex-shrink:0;
+  background:var(--white);
+  border-right:1px solid var(--border);
+  border-radius: var(--radius);
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:5.6rem;
+  height:calc(100vh - 5.6rem);
+  overflow:hidden;
+}
+
+/* Хедер сайдбара */
+.sidebar-header{
+  padding:1.2rem 1.2rem .8rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+}
+.sidebar-header__title{
+  font-size:1.2rem;
+  font-weight:700;
+  color:var(--dark);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.sidebar-add{
+  height:2.6rem;
+  border-radius:var(--radius-sm);
+  border:1.5px dashed var(--border);
+  background:var(--green);
+  color:var(--white);
+  cursor:pointer;
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+  justify-content:center;
+  transition:all .15s;
+}
+.sidebar-add:hover{
+  border-color:var(--green);
+  color:var(--green);
+  background:var(--green-soft);
+}
+.sidebar-add svg{
+  width:1.3rem;
+  height:1.3rem;
+}
+
+/* Поиск по папкам */
+.sidebar-search{
+  padding:0 1.2rem .8rem;
+  flex-shrink:0;
+  position:relative;
+}
+.sidebar-search input{
+  width:100%;
+  padding:.45rem .7rem .45rem 2.2rem;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  font-size:1.15rem;
+  font-family:inherit;
+  background:var(--bg);
+  color:var(--dark);
+  outline:none;
+  transition:all .2s;
+}
+.sidebar-search input:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 .1rem rgba(5,150,105,.1);
+}
+.sidebar-search input::placeholder{
+  color:var(--text-light);
+}
+.sidebar-search svg{
+  position:absolute;
+  left:1.9rem;
+  top:50%;
+  transform:translateY(-60%);
+  width:1.3rem;
+  height:1.3rem;
+  color:var(--text-muted);
+  pointer-events:none;
+}
+
+/* Список папок */
+.sidebar-list{
+  flex:1;
+  overflow-y:auto;
+  padding:.4rem .6rem;
+}
+.sidebar-list::-webkit-scrollbar{
+  width:.4rem;
+}
+.sidebar-list::-webkit-scrollbar-thumb{
+  background:var(--border);
+  border-radius:.2rem;
+}
+
+/* Корневая кнопка "Все файлы" */
+.sidebar-folder{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.55rem .7rem;
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  transition:all .12s;
+  position:relative;
+  user-select:none;
+  width:100%;
+  border:none;
+  background:transparent;
+}
+.sidebar-folder:hover{
+  background:var(--bg);
+}
+.sidebar-folder--active{
+  background:var(--green-soft);
+  color:var(--green-dark);
+}
+.sidebar-folder__name{
+  flex:1;
+  font-size:1.2rem;
+  font-weight:500;
+  color:var(--text);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width:0;
+}
+
+/* Строка папки (node) */
+.sidebar-node-wrapper{
+  position:relative;
+}
+.sidebar-item{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.55rem .7rem;
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  transition:all .12s;
+  position:relative;
+  user-select:none;
+}
+.sidebar-item:hover{
+  background:var(--bg);
+}
+.sidebar-item--active{
+  background:var(--green-soft);
+  color:var(--green-dark);
+}
+.sidebar-item--active .sidebar-item__icon{
+  color:var(--green);
+}
+.sidebar-item--creating{
+  padding:.35rem .5rem;
+}
+
+/* Иконка папки */
+.sidebar-item__icon{
+  flex-shrink:0;
+  color:var(--amber);
+  display:flex;
+  align-items:center;
+  position:relative;
+}
+.sidebar-item__icon svg{
+  width:1.5rem;
+  height:1.5rem;
+}
+
+/* Базовая иконка папки (без/с подпапками) */
+.sidebar-folder-icon{
+  width:1.5rem;
+  height:1.5rem;
+}
+
+/* Папка без подпапок — чуть бледнее */
+.sidebar-folder-icon--no-children{
+  opacity:.7;
+}
+
+/* Папка с подпапками — ярче */
+.sidebar-folder-icon--has-children{
+  opacity:1;
+}
+
+/* Кнопка + / - на иконке папки */
+.sidebar-folder-toggle{
+  position:absolute;
+  right:-.1rem;
+  bottom:-.1rem;
+  width:.9rem;
+  height:.9rem;
+  border-radius:999px;
+  border:none;
+  padding:0;
+  background:var(--white);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Сам плюс/минус внутри */
+.sidebar-folder-icon__child-marker{
+  width:100%;
+  height:100%;
+}
+
+/* Название и счётчик */
+.sidebar-item__name{
+  flex:1;
+  font-size:1.2rem;
+  font-weight:500;
+  color:var(--text);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width:0;
+}
+.sidebar-item--active .sidebar-item__name{
+  color:var(--green-dark);
+  font-weight:600;
+}
+.sidebar-item__count{
+  font-size:1.05rem;
+  color:var(--text-muted);
+  flex-shrink:0;
+}
+
+/* Троеточие + меню */
+.sidebar-item__more-wrapper{
+  position:relative;
+  flex-shrink:0;
+}
+.sidebar-item__more{
+  width:2.2rem;
+  height:2.2rem;
+  border-radius:.35rem;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  gap:.2rem;
+}
+.sidebar-item__more span{
+  width:.26rem;
+  height:.26rem;
+  border-radius:50%;
+  background:var(--text-muted);
+  display:block;
+}
+.sidebar-item__more:hover{
+  background:var(--border-faint);
+}
+.sidebar-item__more:hover span{
+  background:var(--text);
+}
+
+/* Меню действий поверх строки */
+.sidebar-item__menu{
+  position:absolute;
+  right:0;
+  top:100%;
+  margin-top:.25rem;
+  min-width:11rem;
+  background:var(--white);
+  border-radius:.5rem;
+  box-shadow:0 .8rem 2rem rgba(15,23,42,.18);
+  border:1px solid var(--border-faint);
+  padding:.25rem 0;
+  z-index:20;
+}
+.sidebar-item__menu-item{
+  width:100%;
+  padding:.55rem .9rem;
+  text-align:left;
+  border:none;
+  background:transparent;
+  font-size:1.15rem;
+  font-family:inherit;
+  color:var(--text);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.sidebar-item__menu-item:hover{
+  background:var(--bg);
+}
+.sidebar-item__menu-item--del{
+  color:var(--red);
+}
+.sidebar-item__menu-item--del:hover{
+  background:var(--red-soft);
+}
+
+/* Поле создания папки */
+.sidebar-create{
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  padding:.3rem .3rem;
+}
+.sidebar-create input{
+  flex:1;
+  border:none;
+  outline:none;
+  font-size:1.15rem;
+  font-family:inherit;
+  color:var(--dark);
+  background:transparent;
+  min-width:0;
+}
+.sidebar-create input::placeholder{
+  color:var(--text-light);
+}
+.sidebar-create .sidebar-item__act{
+  flex-shrink:0;
+}
+
+/* Дочерние папки (визуальная вложенность) */
+.sidebar-children{
+  padding-left:1.4rem;
+}
+
+/* Блок "Хранилище" */
+.sidebar-storage{
+  padding:1rem 1.2rem;
+  border-top:1px solid var(--border-faint);
+  flex-shrink:0;
+}
+.sidebar-storage__label{
+  display:flex;
+  justify-content:space-between;
+  font-size:1.1rem;
+  color:var(--text-muted);
+  margin-bottom:.4rem;
+}
+.sidebar-storage__bar{
+  height:.45rem;
+  border-radius:.3rem;
+  background:var(--border);
+  overflow:hidden;
+}
+.sidebar-storage__fill{
+  height:100%;
+  background:var(--green);
+  border-radius:.3rem;
+  transition:width .3s;
+}
+
+/* Мобильный toggle + overlay для сайдбара */
+.sidebar-toggle{
+  display:none;
+  position:fixed;
+  bottom:1.5rem;
+  left:1.5rem;
+  z-index:200;
+  width:4.8rem;
+  height:4.8rem;
+  border-radius:50%;
+  border:none;
+  background:var(--green);
+  color:#fff;
+  box-shadow:0 .6rem 2rem rgba(5,150,105,.35);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  transition:all .2s;
+}
+.sidebar-toggle svg{
+  width:2rem;
+  height:2.4rem;
+}
+.sidebar-toggle:hover{
+  transform:scale(1.05);
+  background:var(--green-dark);
+}
+.sidebar-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:149;
+  background:rgba(0,0,0,.3);
+  backdrop-filter:blur(2px);
+}
+
+.sidebar-item--drag-over {
+  background: var(--green-soft);
+}
+.sidebar-folder--drag-over {
+  background: var(--green-soft);
+}
+
+/* Мобильные брейкпоинты именно для сайдбара */
+@media(max-width:900px){
+  .sidebar-toggle{display:flex;}
+  .sidebar-overlay--visible{display:block;}
+  .media-sidebar{
+    position:fixed;
+    top:5.6rem;
+    left:0;
+    bottom:0;
+    z-index:150;
+    transform:translateX(-100%);
+    transition:transform .25s ease;
+    box-shadow:none;
+  }
+  .media-sidebar--open{
+    transform:translateX(0);
+    box-shadow:2rem 0 3rem rgba(0,0,0,.1);
+  }
+}

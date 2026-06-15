@@ -1,0 +1,71 @@
+/* MediaBulkBar.css */
+
+.media-bulk {
+  background: var(--green-soft);
+  border: 1px solid #a7f3d0;
+  border-radius: var(--radius);
+  padding: 0.7rem 1.2rem;
+  margin-bottom: 1rem;
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  animation: slideDown 0.2s ease;
+}
+
+.media-bulk--visible {
+  display: flex;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.media-bulk__count {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--green-dark);
+  flex: 1;
+}
+
+.media-bulk__actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Адаптив */
+
+@media (max-width: 768px) {
+  .media-bulk {
+    padding: 0.6rem 0.9rem;
+    gap: 0.7rem;
+  }
+
+  .media-bulk__count {
+    font-size: 1.15rem;
+  }
+
+  .media-bulk__actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .media-bulk {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .media-bulk__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

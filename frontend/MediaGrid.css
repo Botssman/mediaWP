@@ -1,0 +1,464 @@
+/* Контентный контейнер для грида здесь не нужен, он остаётся в MediaLibrary.css */
+
+/* grid */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.media-grid--list {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+/* карточки */
+.media-item {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  transition: all 0.15s;
+  position: relative;
+  cursor: pointer;
+}
+
+.media-item:hover {
+  border-color: var(--text-light);
+  box-shadow: var(--shadow);
+}
+
+.media-item--selected {
+  border-color: var(--green);
+  box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.15);
+}
+
+.media-item__check {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 5;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.4rem;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.media-item:hover .media-item__check,
+.media-item--selected .media-item__check {
+  opacity: 1;
+}
+
+.media-item--selected .media-item__check {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.media-item__check svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: #fff;
+  opacity: 0;
+}
+
+.media-item--selected .media-item__check svg {
+  opacity: 1;
+}
+
+.media-item__actions {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.media-item:hover .media-item__actions {
+  opacity: 1;
+}
+
+.media-item__act {
+  position:relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.4rem;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.1s;
+  color: var(--text-sec);
+}
+
+.media-item__act:hover {
+  background: #fff;
+  color: var(--dark);
+}
+
+/* текст подсказки, по умолчанию скрыт */
+.media-item__act--copy::after{
+  content:"Скопировать ссылку";
+  position:absolute;
+  left:50%;
+  bottom:100%;
+  transform:translateX(-50%);
+  margin-bottom:.4rem;
+  padding:.5rem .6rem;
+  border: 1.5px dashed var(--green);
+  border-radius:.4rem;
+  background:var(--white);
+  color:var(--dark);
+  font-size:1.05rem;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .12s, transform .12s;
+  z-index:30;
+}
+
+/* маленький треугольник под подсказкой */
+.media-item__act--copy::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:100%;
+  transform:translateX(-50%);
+  margin-bottom:.05rem;
+  border-width:.35rem;
+  border-style:solid;
+  border-color:var(--dark) transparent transparent transparent;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .12s;
+  z-index:29;
+}
+
+/* показываем при hover / focus */
+.media-item__act--copy:hover::after,
+.media-item__act--copy:focus-visible::after,
+.media-item__act--copy:hover::before,
+.media-item__act--copy:focus-visible::before{
+  opacity:1;
+  transform:translateX(-50%) translateY(-1px);
+}
+
+.media-item__act--del:hover {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.media-item__act svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* превью */
+.media-item__thumb {
+  aspect-ratio: 1;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.media-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.media-item:hover .media-item__thumb img {
+  transform: scale(1.03);
+}
+
+/* инфо по файлу */
+.media-item__info {
+  padding: 0.7rem 0.8rem;
+}
+
+.media-item__name {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.media-item__meta {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* file thumbs */
+.file-thumb {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.file-thumb__icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-thumb__icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.file-thumb__ext {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
+}
+
+.file-thumb--pdf {
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+}
+.file-thumb--pdf .file-thumb__icon {
+  background: var(--pdf);
+  color: #fff;
+}
+
+.file-thumb--word {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+}
+.file-thumb--word .file-thumb__icon {
+  background: var(--word);
+  color: #fff;
+}
+
+.file-thumb--excel {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+}
+.file-thumb--excel .file-thumb__icon {
+  background: var(--excel);
+  color: #fff;
+}
+
+.file-thumb--powerpoint {
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+}
+.file-thumb--powerpoint .file-thumb__icon {
+  background: var(--ppt);
+  color: #fff;
+}
+
+.file-thumb--video {
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+}
+.file-thumb--video .file-thumb__icon {
+  background: var(--video-c);
+  color: #fff;
+}
+
+.file-thumb--audio {
+  background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+}
+.file-thumb--audio .file-thumb__icon {
+  background: var(--audio);
+  color: #fff;
+}
+
+.file-thumb--archive {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+}
+.file-thumb--archive .file-thumb__icon {
+  background: var(--archive);
+  color: #fff;
+}
+
+.file-thumb--text {
+  background: linear-gradient(135deg, #fefce8, #fef9c3);
+}
+.file-thumb--text .file-thumb__icon {
+  background: #a16207;
+  color: #fff;
+}
+
+.file-thumb--code {
+  background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+}
+.file-thumb--code .file-thumb__icon {
+  background: #0d9488;
+  color: #fff;
+}
+
+.file-thumb--design {
+  background: linear-gradient(135deg, #fdf4ff, #fae8ff);
+}
+.file-thumb--design .file-thumb__icon {
+  background: #a855f7;
+  color: #fff;
+}
+
+.file-thumb--font {
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+}
+.file-thumb--font .file-thumb__icon {
+  background: #e11d48;
+  color: #fff;
+}
+
+.file-thumb--other {
+  background: var(--bg);
+}
+.file-thumb--other .file-thumb__icon {
+  background: var(--text-muted);
+  color: #fff;
+}
+
+/* спец-иконка для папки */
+.file-thumb--folder {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+}
+.file-thumb--folder .file-thumb__icon {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+/* оверлей для выбора файла в режиме picker */
+.media-item__overlay-choose {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.media-item__overlay-choose::before {
+  content: 'Выбрать';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: var(--green);
+  color: #fff;
+  padding: .5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0;
+}
+
+.media-item:hover .media-item__overlay-choose::before {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* list view */
+.media-grid--list .media-item {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.media-grid--list .media-item__thumb {
+  width: 5rem;
+  height: 5rem;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.media-grid--list .media-item__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.8rem 1rem;
+}
+
+.media-grid--list .media-item__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.media-grid--list .media-item__meta {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.media-grid--list .media-item__check {
+  position: static;
+  flex-shrink: 0;
+  margin-left: 0.7rem;
+  opacity: 1;
+}
+
+.media-grid--list .media-item__actions {
+  position: static;
+  flex-shrink: 0;
+  margin-right: 0.7rem;
+  opacity: 0;
+}
+
+.media-grid--list .media-item:hover .media-item__actions {
+  opacity: 1;
+}
+
+/* адаптив для грида */
+@media (max-width: 768px) {
+  .media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.7rem;
+  }
+
+  .media-grid--list .media-item__info {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .media-grid--list .media-item__meta {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .media-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .media-item__info {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .media-item__name {
+    font-size: 1.1rem;
+  }
+}

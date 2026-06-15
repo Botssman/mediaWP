@@ -1,0 +1,358 @@
+/* preview modal */
+.preview-modal{
+  position:fixed;
+  inset:0;
+  z-index:600;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(8px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+
+.preview-modal--visible{
+  display:flex;
+}
+
+/* анимация появления */
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.96);}
+  to{opacity:1;transform:scale(1);}
+}
+
+/* коробка модалки */
+.preview-modal__inner{
+  background:var(--white);
+  max-width:140rem;
+  max-height:90vh;
+  width:100%;
+  border-radius:1.2rem;
+  box-shadow:0 2rem 5rem rgba(0,0,0,.4);
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  animation:fadeIn .2s ease;
+}
+
+/* верхний бар */
+.preview-modal__bar{
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  padding:.9rem 1.6rem;
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
+}
+
+.preview-modal__fname{
+  font-size:1.35rem;
+  font-weight:600;
+  color:var(--dark);
+  flex:1;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.preview-modal__fmeta{
+  font-size:1.15rem;
+  color:var(--text-muted);
+  white-space:nowrap;
+}
+
+/* кнопки в баре */
+.preview-modal__btn{
+  width:3.2rem;
+  height:3.2rem;
+  border-radius:.5rem;
+  border:none;
+  background:var(--white);
+  color:var(--text-sec);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .15s;
+}
+
+.preview-modal__btn + .preview-modal__btn{
+  margin-left:.4rem;
+}
+
+.preview-modal__btn:hover{
+  background:var(--bg);
+  color:var(--dark);
+}
+
+.preview-modal__btn svg{
+  width:1.5rem;
+  height:1.5rem;
+}
+
+/* контент под баром */
+.preview-modal__content{
+  display:flex;
+  flex:1;
+  min-height:0;
+}
+
+/* левая колонка – картинка */
+.preview-modal__left{
+  flex:1.8;
+  border-right:1px solid var(--border-faint);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1.4rem;
+  background:var(--bg);
+}
+
+.preview-modal__image-wrapper{
+  max-width:100%;
+  max-height:100%;
+}
+
+.preview-modal__img{
+  display:block;
+  max-width:100%;
+  max-height:80vh;
+  border-radius:var(--radius-sm);
+  box-shadow:0 1.2rem 3rem rgba(15,23,42,.25);
+  object-fit:contain;
+}
+
+/* правая колонка */
+.preview-modal__right{
+  flex:1.1;
+  padding:1.4rem 1.6rem;
+  overflow:auto;
+}
+
+/* блок деталей вложения */
+.media-attachment{
+  font-size:1.25rem;
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+
+.media-attachment__title{
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:1.4rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.media-attachment__status{
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  font-size:1.1rem;
+  color:var(--text-muted);
+}
+
+.media-attachment__spinner{
+  width:1.2rem;
+  height:1.2rem;
+  border-radius:50%;
+  border:.15rem solid var(--border);
+  border-top-color:var(--green);
+  animation:spin 1s linear infinite;
+}
+
+.media-attachment__saved{
+  display:none;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+
+/* верхняя инфа */
+.media-attachment__info{
+  margin-bottom:1.4rem;
+}
+
+.media-attachment__details{
+  display:flex;
+  flex-direction:column;
+  gap:.3rem;
+}
+
+.media-attachment__filename{
+  font-weight:600;
+  color:var(--dark);
+}
+
+.media-attachment__uploaded{
+  font-size:1.15rem;
+  color:var(--text-muted);
+}
+
+.media-attachment__size,
+.media-attachment__dimensions{
+  font-size:1.2rem;
+  color:var(--text-sec);
+}
+
+.media-attachment__original{
+  font-size:1.15rem;
+  color:var(--text-sec);
+  word-break:break-all;
+}
+
+.media-attachment__original a{
+  color:var(--green);
+  text-decoration:none;
+}
+
+.media-attachment__original a:hover{
+  text-decoration:underline;
+}
+
+/* поля формы */
+.media-field{
+  display:block;
+  margin-bottom:1.2rem;
+}
+
+.media-field__label{
+  display:block;
+  font-size:1.1rem;
+  font-weight:600;
+  color:var(--text-muted);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  margin-bottom:.35rem;
+}
+
+.media-field__control{
+  width:100%;
+  font-family:inherit;
+  font-size:1.25rem;
+  color:var(--text);
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  padding:.55rem .7rem;
+  outline:none;
+  resize:vertical;
+}
+
+.media-field__control--readonly{
+  background:var(--bg);
+  cursor:default;
+}
+
+.media-field__control:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 .1rem rgba(5,150,105,.12);
+}
+
+.media-field__hint{
+  font-size:1.15rem;
+  color:var(--text-muted);
+  margin-top:.35rem;
+}
+
+/* блок под URL: копирование + доп. действия */
+.media-attachment__copy{
+  margin-top:.4rem;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+}
+
+.media-attachment__copy-status{
+  font-size:1.15rem;
+  color:var(--text-muted);
+}
+
+/* группа "Скачать" + "Удалить навсегда" в одну строку */
+.media-attachment__link-actions{
+  display:flex;
+  gap:.6rem;
+}
+
+/* базовые кнопки */
+.media-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:.55rem 1.4rem;
+  border-radius:var(--radius-sm);
+  border:1px solid transparent;
+  font-size:1.25rem;
+  font-weight:500;
+  font-family:inherit;
+  cursor:pointer;
+  transition:all .15s;
+}
+
+/* зелёные (копировать, сохранить) */
+.media-btn--green,
+.media-btn--primary{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+
+.media-btn--green:hover,
+.media-btn--primary:hover{
+  background:var(--green-dark);
+  border-color:var(--green-dark);
+}
+
+/* серый "Скачать" */
+.media-btn--ghost{
+  background:var(--bg);
+  border-color:var(--border);
+  color:var(--text-sec);
+}
+
+.media-btn--ghost:hover{
+  background:var(--white);
+  color:var(--dark);
+}
+
+/* красный "Удалить навсегда" */
+.media-btn--danger{
+  background:var(--red-soft);
+  border-color:var(--red);
+  color:var(--red);
+}
+
+.media-btn--danger:hover{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+}
+
+/* кнопка сохранить — внизу справа */
+.media-attachment__actions{
+  margin-top:auto;
+  padding-top:1.2rem;
+  border-top:1px solid var(--border-faint);
+  display:flex;
+  justify-content:flex-end;
+}
+
+/* адаптив */
+@media(max-width:768px){
+  .preview-modal__inner{
+    max-width:100%;
+    max-height:95vh;
+  }
+  .preview-modal__content{
+    flex-direction:column;
+  }
+  .preview-modal__left{
+    border-right:none;
+    border-bottom:1px solid var(--border-faint);
+  }
+}
